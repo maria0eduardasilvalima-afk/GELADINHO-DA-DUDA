@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Geladinho da Duda | Produto</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container nav">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            🍦 GELADINHO DA DUDA
+        </a>
+
+        <nav id="mainNav">
+
+            <a href="index.html">
+                Início
+            </a>
+
+            <a href="index.html#produtos">
+                Sabores
+            </a>
+
+            <a href="index.html#sobre">
+                Sobre
+            </a>
+
+        </nav>
+
+        <button
+            class="menu-button"
+            onclick="toggleMenu()"
+        >
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<section class="products-section">
+
+    <div
+        class="container"
+        id="produtoDetalhes"
+    ></div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div>
+
+            <a
+                href="index.html"
+                class="logo footer-logo"
+            >
+                🍦 GELADINHO DA DUDA
+            </a>
+
+            <p>
+                Geladinhos gourmet feitos com amor. ❤️
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+
+<script>
+
+const parametros =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const id =
+    Number(
+        parametros.get("id")
+    );
+
+
+const produto =
+    produtos.find(
+        item => item.id === id
+    );
+
+
+const container =
+    document.getElementById(
+        "produtoDetalhes"
+    );
+
+
+if (!produto) {
+
+    container.innerHTML = `
+
+        <div style="
+            text-align:center;
+            padding:100px 0;
+        ">
+
+            <h1>
+                Produto não encontrado 😢
+            </h1>
+
+            <p style="
+                margin:20px 0;
+                color:#777;
+            ">
+                Esse sabor não está disponível.
+            </p>
+
+            <a
+                href="index.html#produtos"
+                class="btn btn-primary"
+            >
+                Voltar aos sabores
+            </a>
+
+        </div>
+
+    `;
+
+} else {
+
+    container.innerHTML = `
+
+        <div
+            class="about-grid"
+            style="
+                grid-template-columns:
+                    .8fr 1.2fr;
+            "
+        >
+
+            <div
+                class="about-image"
+                style="
+                    min-height:500px;
+                "
+            >
+
+                ${
+                    produto.imagem
+                        ? `<img src="${produto.imagem}" alt="${produto.nome}" class="product-detail-photo">`
+                        : `<div style="font-size:150px;">${produto.emoji || "🍦"}</div>`
+                }
+
+                <span>
+                    ${produto.nome}
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <span class="section-tag">
+                    GELADINHO GOURMET
+                </span>
+
+                <h1
+                    style="
+                        font-size:48px;
+                        margin:20px 0;
+                    "
+                >
+                    ${produto.nome}
+                </h1>
+
+                <p
+                    style="
+                        color:#666;
+                        line-height:1.8;
+                        font-size:18px;
+                        margin-bottom:25px;
+                    "
+                >
+                    ${produto.descricao}
+                </p>
+
+                <div
+                    style="
+                        color:#ff4f81;
+                        font-size:32px;
+                        font-weight:900;
+                        margin-bottom:25px;
+                    "
+                >
+                    ${formatarPreco(
+                        produto.preco
+                    )}
+
+                    <small
+                        style="
+                            display:block;
+                            color:#999;
+                            font-size:12px;
+                            font-weight:400;
+                        "
+                    >
+                        por unidade
+                    </small>
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary"
+                    onclick="
+                        pedirProduto(
+                            ${produto.id}
+                        )
+                    "
+                >
+                    💬 Pedir pelo WhatsApp
+                </button>
+
+
+                <a
+                    href="index.html#produtos"
+                    class="btn btn-light"
+                    style="
+                        margin-left:8px;
+                    "
+                >
+                    Voltar
+                </a>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>

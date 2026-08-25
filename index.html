@@ -1,0 +1,599 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Geladinho da Duda — geladinhos gourmet deliciosos, cremosos e feitos com carinho."
+    >
+
+    <title>GELADINHO DA DUDA | Geladinhos Gourmet</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+    <div class="container nav">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            <span>🍦</span>
+            GELADINHO DA DUDA
+        </a>
+
+
+        <nav id="mainNav">
+
+            <a href="#inicio">
+                Início
+            </a>
+
+            <a href="#produtos">
+                Sabores
+            </a>
+
+            <a href="#sobre">
+                Sobre nós
+            </a>
+
+            <a href="#contato">
+                Contato
+            </a>
+
+            <a href="admin.html">
+                Admin
+            </a>
+
+        </nav>
+
+
+        <button
+            class="menu-button"
+            onclick="toggleMenu()"
+            aria-label="Abrir menu"
+        >
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+<!-- HERO -->
+
+<section
+    class="hero"
+    id="inicio"
+>
+
+    <div class="container hero-content">
+
+
+        <div class="hero-text">
+
+            <span class="tag">
+                ✨ GELADINHO GOURMET
+            </span>
+
+
+            <h1>
+                O sabor que
+                <span>refresca</span>
+                seu dia!
+            </h1>
+
+
+            <p>
+                Geladinhos gourmet feitos com muito carinho,
+                ingredientes selecionados e sabores irresistíveis.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#produtos"
+                    class="btn btn-primary"
+                >
+                    Ver sabores
+                </a>
+
+
+                <a
+                    href="#contato"
+                    class="btn btn-light"
+                >
+                    Falar com a Duda
+                </a>
+
+            </div>
+
+
+            <div class="hero-info">
+
+                <div>
+                    <strong>🍓</strong>
+                    <span>Sabores especiais</span>
+                </div>
+
+
+                <div>
+                    <strong>❤️</strong>
+                    <span>Feitos com carinho</span>
+                </div>
+
+
+                <div>
+                    <strong>🛵</strong>
+                    <span>Consulte entrega</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="ice-cream-decoration decoration-1">
+                🍓
+            </div>
+
+
+            <div class="ice-cream-decoration decoration-2">
+                🍫
+            </div>
+
+
+            <div class="ice-cream-main">
+                🍦
+            </div>
+
+
+            <div class="hero-circle"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PRODUTOS -->
+
+<section
+    class="products-section"
+    id="produtos"
+>
+
+    <div class="container">
+
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-tag">
+                    NOSSOS SABORES
+                </span>
+
+
+                <h2>
+                    Escolha seu favorito 💕
+                </h2>
+
+
+                <p>
+                    Tem para todos os gostos!
+                </p>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <span>🔎</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Buscar sabor..."
+                    oninput="renderProdutos()"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="category-buttons"
+            id="categoryButtons"
+        >
+
+            <button
+                class="category active"
+                onclick="filtrarCategoria('todos', this)"
+            >
+                Todos
+            </button>
+
+
+            <button
+                class="category"
+                onclick="filtrarCategoria('frutas', this)"
+            >
+                🍓 Frutas
+            </button>
+
+
+            <button
+                class="category"
+                onclick="filtrarCategoria('chocolate', this)"
+            >
+                🍫 Chocolate
+            </button>
+
+
+            <button
+                class="category"
+                onclick="filtrarCategoria('especiais', this)"
+            >
+                ⭐ Especiais
+            </button>
+
+        </div>
+
+
+
+        <!--
+        OS PRODUTOS SERÃO COLOCADOS AQUI
+        AUTOMATICAMENTE PELO SCRIPT.JS
+        -->
+
+        <div
+            id="productsGrid"
+            class="products-grid"
+        ></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- SOBRE -->
+
+<section
+    class="about-section"
+    id="sobre"
+>
+
+    <div class="container about-grid">
+
+
+        <div class="about-image">
+
+            <div class="about-logo">
+                🍦
+            </div>
+
+
+            <span>
+                GELADINHO<br>
+                <strong>DA DUDA</strong>
+            </span>
+
+        </div>
+
+
+
+        <div class="about-text">
+
+            <span class="section-tag">
+                SOBRE A DUDA
+            </span>
+
+
+            <h2>
+                Feito com carinho,
+                pensado para você! 💕
+            </h2>
+
+
+            <p>
+                O <strong>GELADINHO DA DUDA</strong> nasceu do
+                desejo de levar sabor, alegria e refrescância
+                para os nossos clientes.
+            </p>
+
+
+            <p>
+                Cada geladinho é preparado com muito cuidado,
+                utilizando ingredientes selecionados para
+                entregar uma experiência deliciosa em cada
+                mordida.
+            </p>
+
+
+            <div class="seller-card">
+
+                <div class="seller-avatar">
+                    👩🏻‍🍳
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Duda
+                    </strong>
+
+                    <span>
+                        Vendedora e criadora da marca
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- COMO FUNCIONA -->
+
+<section class="how-section">
+
+    <div class="container">
+
+
+        <div class="section-header centered">
+
+            <span class="section-tag">
+                COMO COMPRAR
+            </span>
+
+
+            <h2>
+                É fácil pedir o seu! 😋
+            </h2>
+
+        </div>
+
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+
+                <div class="step-icon">
+                    🔎
+                </div>
+
+
+                <h3>
+                    Escolha o sabor
+                </h3>
+
+
+                <p>
+                    Navegue pelos nossos sabores
+                    e escolha seus favoritos.
+                </p>
+
+            </div>
+
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+
+                <div class="step-icon">
+                    💬
+                </div>
+
+
+                <h3>
+                    Chame a Duda
+                </h3>
+
+
+                <p>
+                    Clique no botão do WhatsApp
+                    e envie seu pedido.
+                </p>
+
+            </div>
+
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+
+                <div class="step-icon">
+                    🛵
+                </div>
+
+
+                <h3>
+                    Receba seu pedido
+                </h3>
+
+
+                <p>
+                    Combine a retirada ou consulte
+                    a disponibilidade de entrega.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CONTATO -->
+
+<section
+    class="contact-section"
+    id="contato"
+>
+
+    <div class="container contact-box">
+
+
+        <div>
+
+            <span class="section-tag white">
+                FALE COM A GENTE
+            </span>
+
+
+            <h2>
+                Ficou com água na boca? 😍
+            </h2>
+
+
+            <p>
+                Chame a Duda pelo WhatsApp e faça
+                seu pedido!
+            </p>
+
+        </div>
+
+
+        <a
+            href="#"
+            id="whatsappMain"
+            class="whatsapp-button"
+            target="_blank"
+        >
+            <span>💬</span>
+            Pedir pelo WhatsApp
+        </a>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div>
+
+            <a
+                href="index.html"
+                class="logo footer-logo"
+            >
+                🍦 GELADINHO DA DUDA
+            </a>
+
+
+            <p>
+                Geladinhos gourmet feitos com amor. ❤️
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="#inicio">
+                Início
+            </a>
+
+            <a href="#produtos">
+                Sabores
+            </a>
+
+            <a href="#sobre">
+                Sobre
+            </a>
+
+            <a href="#contato">
+                Contato
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 GELADINHO DA DUDA.
+            Todos os direitos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
+```

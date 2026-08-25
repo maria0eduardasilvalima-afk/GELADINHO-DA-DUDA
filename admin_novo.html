@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Geladinho da Duda</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-page{padding:55px 0 90px}.admin-intro{margin:12px 0 35px;color:#777;line-height:1.6}.admin-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:30px;margin-bottom:35px;box-shadow:0 10px 30px rgba(80,30,50,.04)}.admin-form{display:grid;gap:16px}.admin-field{display:grid;gap:7px}.admin-field label{font-size:13px;font-weight:800;color:var(--dark)}.admin-field input,.admin-field select,.admin-field textarea{width:100%;padding:14px 15px;border:1px solid #ddd;border-radius:11px;outline:none;font:inherit;background:#fff}.admin-field input:focus,.admin-field select:focus,.admin-field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,79,129,.1)}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.photo-upload{border:2px dashed #eadfe5;border-radius:16px;padding:20px;background:#fffafb;text-align:center}.photo-preview{width:150px;height:150px;margin:0 auto 15px;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff0f5,#f7edff);font-size:65px}.photo-preview img{width:100%;height:100%;object-fit:cover}.photo-upload input[type=file]{max-width:100%;font-size:13px}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.admin-list{display:grid;gap:13px}.admin-product{background:#fff;border:1px solid var(--border);border-radius:16px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:18px}.admin-product-main{display:flex;align-items:center;gap:15px;min-width:0}.admin-product-photo{width:70px;height:70px;flex:0 0 70px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff0f5;font-size:35px}.admin-product-photo img{width:100%;height:100%;object-fit:cover}.admin-product-info{min-width:0}.admin-product-info strong{display:block;font-size:16px;margin-bottom:5px;overflow-wrap:anywhere}.admin-product-info span{color:var(--pink);font-weight:900}.admin-product-info small{display:block;color:#888;margin-top:4px}.admin-product-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-btn{border:none;border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:800}.admin-btn-edit{background:#f0eaff;color:#7047d9}.admin-btn-delete{background:#ffe8ed;color:#e83e70}.admin-note{margin-top:14px;color:#888;font-size:12px;line-height:1.6}@media(max-width:700px){.admin-page{padding-top:35px}.admin-card{padding:20px}.admin-grid{grid-template-columns:1fr}.admin-product{align-items:flex-start;flex-direction:column}.admin-product-actions{width:100%}.admin-product-actions button{flex:1}}
+    </style>
+</head>
+<body>
+<header class="header"><div class="container nav"><a href="index.html" class="logo">🍦 GELADINHO DA DUDA</a><nav id="mainNav"><a href="index.html">Ver loja</a><a href="admin.html">Administração</a></nav><button class="menu-button" onclick="toggleMenu()" aria-label="Abrir menu">☰</button></div></header>
+<main class="admin-page"><div class="container">
+    <span class="section-tag">PAINEL ADMINISTRATIVO</span>
+    <h1 style="font-size:42px;margin:15px 0 10px;">Gerenciar sabores 🍦</h1>
+    <p class="admin-intro">Cadastre ou altere foto, nome e preço sem precisar mexer no código.</p>
+    <section class="admin-card">
+        <h2 id="formTitle" style="margin-bottom:20px;">Adicionar novo sabor</h2>
+        <form id="productForm" class="admin-form">
+            <input type="hidden" id="produtoId">
+            <div class="admin-field"><label for="nome">Nome do sabor</label><input id="nome" type="text" placeholder="Ex.: Morango Cremoso" required></div>
+            <div class="admin-grid">
+                <div class="admin-field"><label for="preco">Preço (R$)</label><input id="preco" type="number" min="0" step="0.01" placeholder="7,00" required></div>
+                <div class="admin-field"><label for="categoria">Categoria</label><select id="categoria" required><option value="">Escolha uma categoria</option><option value="frutas">🍓 Frutas</option><option value="chocolate">🍫 Chocolate</option><option value="especiais">⭐ Especiais</option></select></div>
+            </div>
+            <div class="admin-field"><label for="descricao">Descrição</label><textarea id="descricao" rows="3" placeholder="Descrição do geladinho"></textarea></div>
+            <div class="admin-grid">
+                <div class="admin-field"><label for="emoji">Emoji (opcional, usado se não houver foto)</label><input id="emoji" type="text" placeholder="🍓"></div>
+                <div class="photo-upload"><div id="photoPreview" class="photo-preview">🍦</div><label for="foto" class="btn btn-light" style="cursor:pointer;display:inline-flex;">📷 Escolher foto</label><input id="foto" type="file" accept="image/*" style="display:none"><p class="admin-note">Foto do celular ou computador. Máximo de 5 MB.</p></div>
+            </div>
+            <div class="admin-actions"><button id="submitButton" type="submit" class="btn btn-primary">+ Cadastrar sabor</button><button id="cancelButton" type="button" class="btn btn-light" style="display:none" onclick="cancelarEdicao()">Cancelar edição</button></div>
+        </form>
+    </section>
+    <section><h2 style="margin-bottom:20px;">Sabores cadastrados</h2><div id="adminProducts" class="admin-list"></div></section>
+</div></main>
+<footer><div class="container footer-content"><div><a href="index.html" class="logo footer-logo">🍦 GELADINHO DA DUDA</a><p>Painel administrativo.</p></div></div></footer>
+<script src="script.js"></script>
+<script>
+let imagemSelecionada="";const form=document.getElementById("productForm"),fotoInput=document.getElementById("foto"),preview=document.getElementById("photoPreview");
+function salvarProdutos(){localStorage.setItem("geladinhoProdutos",JSON.stringify(produtos));}
+function mostrarPreview(imagem,emoji="🍦"){preview.innerHTML=imagem?`<img src="${imagem}" alt="Pré-visualização">`:emoji;}
+fotoInput.addEventListener("change",function(){const arquivo=this.files[0];if(!arquivo)return;if(!arquivo.type.startsWith("image/")){alert("Escolha um arquivo de imagem.");this.value="";return}if(arquivo.size>5*1024*1024){alert("A foto deve ter no máximo 5 MB.");this.value="";return}const leitor=new FileReader();leitor.onload=e=>{imagemSelecionada=e.target.result;mostrarPreview(imagemSelecionada,document.getElementById("emoji").value.trim()||"🍦")};leitor.readAsDataURL(arquivo)});
+document.getElementById("emoji").addEventListener("input",function(){if(!imagemSelecionada)mostrarPreview("",this.value.trim()||"🍦")});
+function renderAdmin(){const container=document.getElementById("adminProducts");if(!produtos.length){container.innerHTML='<div class="admin-card" style="text-align:center;margin:0">Nenhum sabor cadastrado.</div>';return}container.innerHTML=produtos.map(produto=>`<article class="admin-product"><div class="admin-product-main"><div class="admin-product-photo">${produto.imagem?`<img src="${produto.imagem}" alt="${produto.nome}">`:(produto.emoji||"🍦")}</div><div class="admin-product-info"><strong>${produto.nome}</strong><span>${formatarPreco(produto.preco)}</span><small>${produto.categoria||"Sem categoria"}</small></div></div><div class="admin-product-actions"><button class="admin-btn admin-btn-edit" onclick="editarProduto(${produto.id})">✏️ Editar</button><button class="admin-btn admin-btn-delete" onclick="excluirProdutoAdmin(${produto.id})">🗑️ Excluir</button></div></article>`).join("")}
+function editarProduto(id){const produto=produtos.find(item=>item.id===id);if(!produto)return;document.getElementById("produtoId").value=produto.id;document.getElementById("nome").value=produto.nome||"";document.getElementById("preco").value=produto.preco??"";document.getElementById("categoria").value=produto.categoria||"";document.getElementById("descricao").value=produto.descricao||"";document.getElementById("emoji").value=produto.emoji||"";imagemSelecionada=produto.imagem||"";mostrarPreview(imagemSelecionada,produto.emoji||"🍦");document.getElementById("formTitle").textContent="Editar sabor";document.getElementById("submitButton").textContent="💾 Salvar alterações";document.getElementById("cancelButton").style.display="inline-flex";window.scrollTo({top:0,behavior:"smooth"})}
+function cancelarEdicao(){form.reset();document.getElementById("produtoId").value="";imagemSelecionada="";mostrarPreview("","🍦");document.getElementById("formTitle").textContent="Adicionar novo sabor";document.getElementById("submitButton").textContent="+ Cadastrar sabor";document.getElementById("cancelButton").style.display="none"}
+function excluirProdutoAdmin(id){const produto=produtos.find(item=>item.id===id);if(!produto)return;if(!confirm(`Deseja excluir o sabor "${produto.nome}"?`))return;produtos=produtos.filter(item=>item.id!==id);salvarProdutos();renderAdmin()}
+form.addEventListener("submit",function(event){event.preventDefault();const id=Number(document.getElementById("produtoId").value),nome=document.getElementById("nome").value.trim(),categoria=document.getElementById("categoria").value,preco=Number(document.getElementById("preco").value),emoji=document.getElementById("emoji").value.trim()||"🍦",descricao=document.getElementById("descricao").value.trim();if(!nome||!categoria||Number.isNaN(preco)||preco<0){alert("Preencha nome, categoria e preço corretamente.");return}if(id){const produto=produtos.find(item=>item.id===id);if(produto){produto.nome=nome;produto.categoria=categoria;produto.preco=preco;produto.emoji=emoji;produto.descricao=descricao;produto.imagem=imagemSelecionada}salvarProdutos();renderAdmin();cancelarEdicao();alert("Sabor atualizado com sucesso! 🍦💕");return}produtos.push({id:Date.now(),nome,categoria,preco,emoji,descricao,imagem:imagemSelecionada});salvarProdutos();renderAdmin();cancelarEdicao();alert("Sabor cadastrado com sucesso! 🍦💕")});
+renderAdmin();
+</script>
+</body></html>
