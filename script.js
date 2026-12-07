@@ -11,7 +11,7 @@ CONFIGURAÇÃO DO WHATSAPP
 ====================================================
 */
 
-const WHATSAPP_NUMERO = "5500000000000";
+const WHATSAPP_NUMERO = "5562984550413";
 
 
 /*
